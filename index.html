@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMate | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        
+        <!---SIDEBAR--->
+        <aside class="sidebar">
+           <h2 class="logo">Campus <span>Mate.</span></h2>
+           <p class="menu title">MENU</p>
+           <nav>
+           <a href="#dashboard" class="nav-link active">Dashboard</a>
+           <a href="#attendance" class="nav-link">Attendance</a>
+           <a href="#timetable" class="nav-link">Timetable</a>
+           <a href="#planner" class="nav-link">Planner</a>
+           <a href="#notes" class="nav-link">Notes</a>
+           <a href="#exam" class="nav-link">Exam</a>
+           <a href="#quiz" class="nav-link">Quiz</a>
+           </nav>
+           <div class="sidebar-buttom">
+            <button class="themeBtn">CHANGE THEME</button>
+           </div>
+        </aside>
+
+        <!---Main Content--->
+        <main class="main content">
+            <header class="topbar">
+               <div>
+                <h1>Student Dashboard</h1>
+                <p>Welcome Back! Let's make today productive </p>
+               </div>
+               <div class="profile">STUDENT</div>
+            </header>
+
+        <!---Dashboard--->
+        <section id="dashboard" class="page-section">
+        <div class="Welcome card">
+            <div>
+                <h2>Welcome to Classmate!</h2>
+                <p>Your academic life,all in one place</p>
+            </div>
+            <div class="welcome icon">🎓</div>
+        </div>
+
+        <h2 class="section-heading">Your Overview</h2>
+       
+        <div class="stat-grid">
+            <div class="stat-card">
+                <p>Attendance</p>
+                <h2 id="dashAttendance">0%</h2>
+                <span>Overall attemdance</span>
+            </div>
+
+             <div class="stat-card">
+                <p>Pending Task</p>
+                <h2 id="pendingCount">0</h2>
+                <span>Tasks to complete</span>
+            </div>
+
+             <div class="stat-card">
+                <p>Saved Notes</p>
+                <h2 id="Notescount">0</h2>
+                <span>Your study notes</span>
+            </div>
+
+             <div class="stat-card">
+                <p>Upcoming Exam</p>
+                <h2 id="Dashexam">--</h2>
+                <span>Days remaining</span>
+            </div>
+        </div>
+        <div class="content-grid">
+            <div class="panel">
+                <h3>Today's Motivation</h3>
+                <p>Small progress every day leads to big achievements.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Quick Actions</h3>
+                <button onclick="showPage('planner')">+Add a Task</button>
+                <button onclick="showPage('notes')">+Add Notes</button>
+            </div>
+        </div>
+    </section>
+     <!---ATTENDANCE--->
+    <section id="attemdance" class="page-section">
+      <h2 class="section-heading">Attendance Tracker</h2>
+        <div class="panel form-panel">
+            <label>Total Classes</label>
+            <input type="number" id="totalClasses" min="0" placeholder="Enter total classes">
+                       
+            <label>Attended Classes</label>
+             <input type="number" id="attendedClasses" min="0" placeholder="Enter attended classes">
+         
+           <button onclick="calculateAttendance()">Calculate Attendance</button>
+
+           <h2 id="attemdanceResults">Your Attendance</h2>
+        </div>
+    </section>
+
+    <!---TIMETABLE-->
+
+        <section id="timetable" class="page-section">
+         <h2 class="section-heading">My Timetable</h2>
+
+         <div class="panel">
+            <p>Monday-Friday</p>
+            <div class="schedule-item">09:00 AM - Mathematics</div>
+            <div class="schedule-item">10:00 AM - Computer Science</div>
+            <div class="schedule-item">11:00 AM - English</div>
+            <div class="schedule-item">12:00 AM - Lunch Break</div>
+            <div class="schedule-item">01:00 AM - Practical Session</div>
+            <div class="schedule-item">02:00 AM - Programming</div>
+         </div>
+         </section>
+
+          <!-- STUDY PLANNER -->
+        <section id="planner" class="page-section">
+            <h2 class="section-heading">Study Planner</h2>
+
+            <div class="panel">
+                <div class="input-row">
+                    <input type="text" id="textInput" placeholder="Enter your text">
+                    <button onclick="addTask()">Add Task</button>
+                </div>
+
+                <ul id="textList"></ul>
+            </div>
+        </section>
+        
+         <!-- NOTES -->
+        <section id="notes" class="page-section">
+            <h2 class="section-heading">My Notes</h2>
+
+            <div class="panel">
+                <input type="text" id="noteTitle" placeholder="Note Title">
+
+                <textarea id="noteContent" placeholder="Write your notes here....." ></textarea>
+
+                <button onclick="addNote()">Save Notes</button>
+
+                <div id="notesList"></div>
+            </div>
+
+         <!-- EXAMS ZONE -->
+        <section id="exams" class="page-section">
+            <h2 class="section-heading">Exam Countdown</h2>
+
+          <div class="panel">
+            <label>Exam Name</label>
+            <input type="text" id="examName" placeholder="Enter exam name">
+
+            <label>Exam Date</label>
+            <input type="date" id="examDate">
+
+            <button onclick="saveExam()">Set Exam</button>
+
+            <h2 id="examResults">No exam schedule</h2>
+          </div> 
+        </section>
+
+        <!-- QUIZ ZONE -->
+        <section id="quiz" class="page-section">
+            <h2 class="section-heading">Quiz Zone</h2>
+          
+            <div class="panel">
+                <h3 id="question">What does HTML stand for?</h3>
+
+                <div id="options"></div>
+
+                <button id="nextQuestion" onclick="nextQuiz()">Next question</button>
+
+                <h3 id="quizResults"></h3>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ by CampusMate | Students Productivity Platform</p>
+        </footer>
+    </main>
+    </div>
+    <script src="first.js"></script>
+</body>
+</html>
